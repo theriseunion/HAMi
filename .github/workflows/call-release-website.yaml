@@ -10,7 +10,7 @@ permissions: write-all
 
 jobs:
   build-website:
-    runs-on: ubuntu-latest
+    runs-on: lite
     steps:
       - name: release hami website
         # https://github.com/actions/virtual-environments/issues/709

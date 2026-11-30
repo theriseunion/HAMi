@@ -32,7 +32,7 @@ permissions: write-all
 
 jobs:
   get_ref:
-    runs-on: ubuntu-latest
+    runs-on: lite
     outputs:
       ref: ${{ env.REF }}
       submit: ${{ env.SUBMIT }}
@@ -55,7 +55,7 @@ jobs:
 
   # packages tgz from /charts of original branch, deploy to /charts of target branch
   package_chart:
-    runs-on: ubuntu-latest
+    runs-on: lite
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -102,7 +102,7 @@ jobs:
 
   # update /index.yaml in the target branch
   update_githubpage:
-    runs-on: ubuntu-latest
+    runs-on: lite
     needs: [package_chart, get_ref]
     if: ${{ needs.get_ref.outputs.submit == 'true' }}
     steps:

@@ -10,7 +10,7 @@ permissions: write-all
 
 jobs:
   upgrade-e2e:
-    runs-on: ubuntu-latest
+    runs-on: lite
     steps:
       - name: e2e upgrade test
         # https://github.com/actions/virtual-environments/issues/709
